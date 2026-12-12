@@ -176,7 +176,7 @@ function CopyButton({ text, label = "Copy", filled = false }: { text: string; la
 
 function OutputCard({ label, children, action }: { label: string; children: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div style={{ background: "#FFFDF8", border: `1.5px solid ${C.ox}`, padding: "clamp(20px,3vw,30px)" }}>
+    <div style={{ background: C.paper, border: `1.5px solid ${C.ox}`, padding: "clamp(20px,3vw,30px)" }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: C.terra }}>{label}</div>
         {action}
@@ -508,7 +508,7 @@ export function SurveyGenerator() {
 
               {formUrl && qrMarkup && (
                 <div className="mt-6 grid gap-6 sm:grid-cols-[200px_1fr] sm:items-center">
-                  <div style={{ background: "#FFFFFF", border: `1.5px solid ${C.ox}`, padding: 16, width: 200, height: 200, boxSizing: "border-box" }}>
+                  <div style={{ background: C.white, border: `1.5px solid ${C.ox}`, padding: 16, width: 200, height: 200, boxSizing: "border-box" }}>
                     <div className="survey-qr" style={{ width: "100%", height: "100%" }} dangerouslySetInnerHTML={qrMarkup} />
                   </div>
                   <div className="flex flex-col gap-4">

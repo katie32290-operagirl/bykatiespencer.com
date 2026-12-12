@@ -21,6 +21,24 @@ import {
 } from "./season-logic";
 import { SeasonExport } from "./season-export";
 
+/** A small warning triangle — replaces the ⚠ emoji so the mark is a real icon. */
+function WarnIcon() {
+  return (
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      style={{ display: "inline-block", verticalAlign: "-1px", marginRight: 5, flexShrink: 0 }}
+    >
+      <path d="M12 3.5L22 20H2L12 3.5Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M12 10v4.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="12" cy="17.5" r="1.1" fill="currentColor" />
+    </svg>
+  );
+}
+
 /**
  * /season-planner — "Your season, built for you." The bundle tool.
  * Give it whatever dates you have (paste, a file, or by hand); it merges the
@@ -129,7 +147,7 @@ function YearGlance({ calendar, productions, events, startMonth }: { calendar: M
 
   return (
     <div style={{ background: C.peri, padding: "clamp(14px,2vw,22px)" }}>
-      <div style={{ background: "#FFFDF8" }}>
+      <div style={{ background: C.paper }}>
         <div className="flex flex-wrap gap-x-5 gap-y-2" style={{ padding: "clamp(14px,2vw,20px) clamp(14px,2vw,20px) 0", fontFamily: SANS, fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: C.ox }}>
           {GLANCE_ORDER.map((l) => (
             <span key={l} className="flex items-center gap-2">{marker(l)}{GLANCE[l].label}</span>
@@ -151,7 +169,7 @@ function YearGlance({ calendar, productions, events, startMonth }: { calendar: M
               }
             }
             return (
-              <div key={k} style={{ borderTop: k ? "1.5px solid #d9cfc9" : undefined, padding: "14px 0 4px" }}>
+              <div key={k} style={{ borderTop: k ? `1.5px solid ${C.line}` : undefined, padding: "14px 0 4px" }}>
                 <div className="mb-2.5 flex items-baseline gap-3">
                   <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".1em", textTransform: "uppercase", color: C.ox, minWidth: 62 }}>{SHORT[mo.getMonth()]} {String(mo.getFullYear()).slice(2)}</span>
                   {collision && <span style={{ fontFamily: SANS, fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: C.terra }}>Collision</span>}
@@ -298,7 +316,7 @@ export function SeasonPlanner() {
     let last = "";
     return (
       <div style={{ maxHeight: "min(72vh, 760px)", overflow: "auto", border: `1.5px solid ${C.ox}` }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", background: "#FFFDF8" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", background: C.paper }}>
           <thead>
             <tr>
               {["Date", "What happens", "Kit", "Why"].map((h) => (
@@ -325,7 +343,7 @@ export function SeasonPlanner() {
                     <td style={{ fontSize: 15, lineHeight: 1.45, color: C.ox, padding: "12px 16px", minWidth: 220, verticalAlign: "top" }}>
                       {m.what}
                       {m.warning && (
-                        <span style={{ display: "block", fontFamily: SANS, fontSize: 12, lineHeight: 1.45, color: C.terra, marginTop: 5 }}>⚠ {m.warning}</span>
+                        <span style={{ display: "block", fontFamily: SANS, fontSize: 12, lineHeight: 1.45, color: C.terra, marginTop: 5 }}><WarnIcon />{m.warning}</span>
                       )}
                     </td>
                     <td style={{ padding: "12px 16px", verticalAlign: "top" }}><LanePill lane={m.lane} onClick={() => filterToLane(m.lane)} /></td>
@@ -381,7 +399,7 @@ export function SeasonPlanner() {
               <div>
                 {/* 01 — import */}
                 <SectionHead n="01" title="Start with what you have" />
-                <div className="mt-3" style={{ background: "#FFFDF8", border: `1.5px solid ${C.ox}`, padding: "clamp(16px,2.4vw,24px)" }}>
+                <div className="mt-3" style={{ background: C.paper, border: `1.5px solid ${C.ox}`, padding: "clamp(16px,2.4vw,24px)" }}>
                   {review ? (
                     <>
                       <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 17, color: C.ox }}>Here&rsquo;s what I found: {review.length} {review.length === 1 ? "item" : "items"}.</div>
@@ -570,7 +588,7 @@ export function SeasonPlanner() {
               <div className="mx-auto max-w-[1080px]">
                 <SectionHead n="05" title="Your year, sorted by date" />
 
-                <div className="mt-5" style={{ border: `1.5px solid ${C.ox}`, background: "#FFFDF8", padding: "clamp(20px,3vw,30px)" }}>
+                <div className="mt-5" style={{ border: `1.5px solid ${C.ox}`, background: C.paper, padding: "clamp(20px,3vw,30px)" }}>
                   <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: C.terra }}>Your season at a glance</div>
                   <div className="mt-4 flex flex-wrap gap-x-10 gap-y-4">
                     {[
@@ -598,7 +616,7 @@ export function SeasonPlanner() {
                   <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".04em", color: C.ox, opacity: 0.7 }}>{calendar.length} actions across your season</div>
                 </div>
                 <p style={{ fontFamily: SANS, fontSize: 12, lineHeight: 1.5, color: C.ox, opacity: 0.6, marginTop: 8 }}>
-                  A ⚠ marks a date that lands on a holiday that would hurt it — mail on a postal day, a donor ask over the winter break. US federal calendar only.
+                  A warning mark flags a date that lands on a holiday that would hurt it — mail on a postal day, a donor ask over the winter break. US federal calendar only.
                 </p>
 
                 {view === "workstream" && (
@@ -621,14 +639,14 @@ export function SeasonPlanner() {
                       Weeks where the load piles up across at least two kits, weighted so an opening night counts for more than a reminder. Each one comes with what to do about it.
                     </p>
                     {crunch.length === 0 ? (
-                      <div style={{ border: `1.5px solid ${C.ox}`, padding: "clamp(20px,3vw,32px)", background: "#FFFDF8" }}>
+                      <div style={{ border: `1.5px solid ${C.ox}`, padding: "clamp(20px,3vw,32px)", background: C.paper }}>
                         <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 20, color: C.ox }}>No pileups yet.</div>
                         <p style={{ ...P, marginTop: 8 }}>Nothing stacks up heavy enough across kits. Add the rest of your dates, or enjoy the room.</p>
                       </div>
                     ) : (
                       <div className="flex flex-col gap-4">
                         {crunch.map((w) => (
-                          <div key={w.start.getTime()} style={{ border: `1.5px solid ${C.ox}`, background: "#FFFDF8" }}>
+                          <div key={w.start.getTime()} style={{ border: `1.5px solid ${C.ox}`, background: C.paper }}>
                             <div style={{ background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 13, fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", padding: "10px 18px" }}>
                               Heavy week · {fmtWeek(w.start)}
                             </div>
@@ -644,7 +662,7 @@ export function SeasonPlanner() {
                             <div style={{ borderTop: `1.5px solid ${C.ox}`, background: C.peachSoft, padding: "12px 18px", fontFamily: SERIF, fontStyle: "italic", fontSize: 16, lineHeight: 1.5, color: C.ox }}>
                               {w.advice}
                               {w.closure && (
-                                <span style={{ display: "block", fontFamily: SANS, fontStyle: "normal", fontSize: 13, color: C.terra, marginTop: 6 }}>⚠ And it runs against {w.closure} — the genuinely bad case. Move what you can out of this week.</span>
+                                <span style={{ display: "block", fontFamily: SANS, fontStyle: "normal", fontSize: 13, color: C.terra, marginTop: 6 }}><WarnIcon />And it runs against {w.closure} — the genuinely bad case. Move what you can out of this week.</span>
                               )}
                             </div>
                           </div>

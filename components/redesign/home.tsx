@@ -202,7 +202,7 @@ export function HomeRedesign() {
                 <div className="group grid items-center gap-[clamp(24px,4vw,64px)] md:grid-cols-2">
                   <div className={flip ? "md:order-2" : ""} style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", overflow: "hidden", background: C.peri }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={img} alt={title} className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                    <img src={img} alt={title} className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
                   </div>
                   <div className={flip ? "md:order-1" : ""}>{textCol}</div>
                 </div>

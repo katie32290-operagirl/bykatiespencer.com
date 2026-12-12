@@ -211,7 +211,7 @@ function Tile({ art, onOpen }: { art: Artwork; onOpen: () => void }) {
         decoding="async"
         draggable={false}
         onContextMenu={blockSave}
-        className="block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+        className="block h-auto w-full transition-transform duration-300 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         style={{ aspectRatio: `${art.width} / ${art.height}`, ...NO_SAVE }}
       />
       <span
@@ -296,7 +296,7 @@ function Lightbox({
       onClick={onClose}
       onContextMenu={blockSave}
       className="ks-lb fixed inset-0 z-[100] flex flex-col"
-      style={{ background: "#17110E", fontFamily: SANS }}
+      style={{ background: C.ink, fontFamily: SANS }}
     >
       <div
         className="flex items-center justify-between px-[clamp(16px,3vw,32px)] py-[clamp(12px,2vw,20px)]"

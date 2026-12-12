@@ -164,6 +164,19 @@
   --input: #d3c29e;
   --ring: #a6342b;
 
+  /* Redesign ("warm") focus ring — two tones so it reads on every ground. */
+  --ks-focus-ring: #8c1b12; /* oxblood halo, shows on cream/terracotta/peri */
+  --ks-focus-inner: #f7f3ec; /* near-cream, shows on oxblood/terracotta */
+
+  /* Redesign ("warm") brand tokens — mirror components/redesign/tokens.ts so
+     the stylesheet's own rules (fields, buttons, canvas) go through a token. */
+  --ks-cream: #f0efec;
+  --ks-terra: #d65a2e;
+  --ks-oxblood: #8c1b12;
+  --ks-field-placeholder: #b98a7c;
+  --ks-danger: #c0281c;
+  --ks-danger-bg: #fbeeea;
+
   --chart-1: #a6342b;
   --chart-2: #ae8434;
   --chart-3: #143f38;
@@ -248,12 +261,12 @@
     text-rendering: optimizeLegibility;
     /* Brand orange canvas — shows behind the page in the overscroll area.
        Redesign sections paint their own cream/terracotta on top. */
-    background-color: #d65a2e;
+    background-color: var(--ks-terra);
   }
 
   body {
     @apply text-foreground;
-    background-color: #d65a2e;
+    background-color: var(--ks-terra);
     overflow-x: hidden;
     font-synthesis-weight: none;
   }
@@ -263,9 +276,9 @@
   a.payhip-buy-button,
   a.payhip-buy-button:hover,
   a.payhip-buy-button:focus {
-    background: #d65a2e !important;
-    background-color: #d65a2e !important;
-    color: #f0efec !important;
+    background: var(--ks-terra) !important;
+    background-color: var(--ks-terra) !important;
+    color: var(--ks-cream) !important;
     border: 0 !important;
     border-radius: 40px !important;
     box-shadow: none !important;
@@ -302,6 +315,19 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
+  }
+
+  /* Keyboard focus, site-wide. A two-tone ring stays visible on every ground
+     (cream, terracotta, oxblood, periwinkle); it appears instantly. */
+  :where(a[href], button, [role="button"], input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--ks-focus-inner);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 4px var(--ks-focus-ring);
+    border-radius: 2px;
+  }
+  /* Press feedback on the things you click. */
+  :where(a[href], button, [role="button"], summary):active {
+    opacity: 0.72;
   }
 }
 
@@ -493,21 +519,21 @@
 .sp-field {
   width: 100%;
   box-sizing: border-box;
-  background: #F0EFEC;
-  border: 1.5px solid #8C1B12;
+  background: var(--ks-cream);
+  border: 1.5px solid var(--ks-oxblood);
   border-radius: 0;
   padding: 12px 14px;
   font-family: var(--font-ks-voice), Newsreader, Georgia, serif;
   font-size: 16px;
-  color: #8C1B12;
+  color: var(--ks-oxblood);
   color-scheme: light;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
 }
-.sp-field::placeholder { color: #b98a7c; }
-.sp-field:hover { border-color: #D65A2E; }
-.sp-field:focus { border-color: #D65A2E; box-shadow: 0 0 0 3px rgba(214, 90, 46, 0.2); }
-.sp-field[aria-invalid="true"] { border-color: #C0281C; background: #FBEEEA; }
+.sp-field::placeholder { color: var(--ks-field-placeholder); }
+.sp-field:hover { border-color: var(--ks-terra); }
+.sp-field:focus { border-color: var(--ks-terra); box-shadow: 0 0 0 3px rgba(214, 90, 46, 0.2); }
+.sp-field[aria-invalid="true"] { border-color: var(--ks-danger); background: var(--ks-danger-bg); }
 .sp-field[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(192, 40, 28, 0.22); }
 /* --radius-card: 0 — square the native selects and date fields too. Safari
    keeps a corner radius on native controls unless their appearance is off. */

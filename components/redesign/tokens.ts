@@ -11,6 +11,11 @@ export const C = {
   peri: "#A9C3E9",
   peach: "#E8B7A4",
   peachSoft: "#F0DCD2",
+  // Neutral surfaces — a warm near-white paper, near-black ink, a hairline, pure white.
+  paper: "#FFFDF8",
+  ink: "#17110E",
+  line: "#D9CFC9",
+  white: "#FFFFFF",
 } as const;
 
 /** Instrument Sans — the name, headlines, labels, wayfinding. */

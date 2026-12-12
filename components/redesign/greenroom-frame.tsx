@@ -3,23 +3,14 @@
 import { useEffect, useState } from "react";
 import { C, SANS } from "./chrome";
 
-/** The GreenRoom product in a browser-window frame. The thumbnail scrolls;
- *  clicking it opens a larger, scrollable lightbox (Esc or click-outside to
- *  close). Kept separate from the row's site link so the two don't fight. */
-
-function Dots() {
-  return (
-    <>
-      <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#D65A2E" }} />
-      <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#E8B7A4" }} />
-      <span style={{ width: 10, height: 10, borderRadius: "50%", background: "#A9C3E9" }} />
-    </>
-  );
-}
+/** The GreenRoom product in a clean branded frame (no browser costume). The
+ *  thumbnail scrolls; clicking it opens a larger, scrollable lightbox (Esc or
+ *  click-outside to close). Kept separate from the row's site link so the two
+ *  don't fight. */
 
 function ExpandIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
       <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
@@ -44,14 +35,7 @@ export function GreenRoomFrame({ src, className }: { src: string; className?: st
 
   return (
     <div className={className}>
-      <div style={{ border: `1.5px solid ${C.ox}`, borderRadius: 10, overflow: "hidden", background: C.cream, boxShadow: "0 18px 40px -24px rgba(110,20,13,0.5)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 7, padding: "11px 14px", background: "#E4E2DC", borderBottom: "1px solid rgba(140,27,18,0.15)" }}>
-          <Dots />
-          <span style={{ marginLeft: 10, fontFamily: SANS, fontSize: 11, letterSpacing: ".04em", color: "#9a8f86" }}>greenroomcrm.com</span>
-          <span style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 6, fontFamily: SANS, fontSize: 11, letterSpacing: ".06em", textTransform: "uppercase", color: C.terra }}>
-            <ExpandIcon /> Expand
-          </span>
-        </div>
+      <div style={{ position: "relative", border: `1.5px solid ${C.ox}`, overflow: "hidden", background: C.cream, boxShadow: "0 18px 40px -24px rgba(110,20,13,0.5)" }}>
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -61,6 +45,12 @@ export function GreenRoomFrame({ src, className }: { src: string; className?: st
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt="GreenRoom — a donor account overview" style={{ display: "block", width: "100%", height: "auto" }} />
         </button>
+        <span
+          aria-hidden
+          style={{ position: "absolute", top: 12, right: 12, display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 10px", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 11, letterSpacing: ".06em", textTransform: "uppercase", pointerEvents: "none" }}
+        >
+          <ExpandIcon /> Expand
+        </span>
       </div>
 
       {open && (
@@ -73,25 +63,19 @@ export function GreenRoomFrame({ src, className }: { src: string; className?: st
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            style={{ width: "min(940px, 96vw)", maxHeight: "92vh", display: "flex", flexDirection: "column", border: `1.5px solid ${C.ox}`, borderRadius: 12, overflow: "hidden", background: C.cream, boxShadow: "0 40px 80px -30px rgba(0,0,0,0.6)" }}
+            style={{ position: "relative", width: "min(940px, 96vw)", maxHeight: "92vh", overflowY: "auto", border: `1.5px solid ${C.ox}`, background: C.cream, boxShadow: "0 40px 80px -30px rgba(0,0,0,0.6)" }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 7, padding: "12px 16px", background: "#E4E2DC", borderBottom: "1px solid rgba(140,27,18,0.15)", flex: "0 0 auto" }}>
-              <Dots />
-              <span style={{ marginLeft: 10, fontFamily: SANS, fontSize: 12, letterSpacing: ".04em", color: "#9a8f86" }}>greenroomcrm.com</span>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close"
-                style={{ marginLeft: "auto", width: 28, height: 28, borderRadius: "50%", border: "none", background: "transparent", color: C.ox, fontSize: 20, lineHeight: 1, cursor: "pointer" }}
-                className="transition-opacity hover:opacity-60"
-              >
-                &times;
-              </button>
-            </div>
-            <div style={{ overflowY: "auto", background: C.cream }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="GreenRoom — a donor account overview, expanded" style={{ display: "block", width: "100%", height: "auto" }} />
-            </div>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close"
+              style={{ position: "absolute", top: 12, right: 12, zIndex: 2, width: 32, height: 32, borderRadius: "50%", border: "none", background: C.cream, color: C.ox, fontSize: 20, lineHeight: 1, cursor: "pointer", boxShadow: "0 2px 10px rgba(22,17,13,0.25)" }}
+              className="transition-opacity hover:opacity-60"
+            >
+              &times;
+            </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt="GreenRoom — a donor account overview, expanded" style={{ display: "block", width: "100%", height: "auto" }} />
           </div>
         </div>
       )}
