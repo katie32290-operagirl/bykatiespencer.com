@@ -28,7 +28,7 @@ export function ConnectRedesign() {
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" style={{ fontFamily: SANS, fontSize: 16, color: C.cream, background: C.ox, padding: "15px 32px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-            Book 20 minutes &rarr;
+            Book 20 minutes<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </a>
           <span style={{ fontSize: 15, color: C.ox }}>or write first, below</span>
         </div>

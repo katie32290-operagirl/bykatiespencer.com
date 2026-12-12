@@ -36,9 +36,9 @@ const HESITATION = [
 ];
 
 const REELS: [string, string, string][] = [
-  ["Girls Lunch", "Reel, the synopsis →", "0Ap9-34BuAI"],
-  ["Confession: Simone", "Character series →", "Y4kyen1P47k"],
-  ["Behind the Music", "Film →", "ZqJPkheBt-4"],
+  ["Girls Lunch", "Reel, the synopsis", "0Ap9-34BuAI"],
+  ["Confession: Simone", "Character series", "Y4kyen1P47k"],
+  ["Behind the Music", "Film", "ZqJPkheBt-4"],
 ];
 
 const ISNT: [string, string][] = [
@@ -92,7 +92,7 @@ export function NarrativesRedesign() {
                 Narratives gives small arts teams the story strategy and campaign plan they don&rsquo;t have the hours to build from scratch. One season, written for your organization.
               </p>
               <Link href="/contact" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 17, lineHeight: 1, padding: "18px 40px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-                Build my season plan →
+                Build my season plan<span className="ks-arrow" aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function NarrativesRedesign() {
           </p>
           <div className="mt-[clamp(30px,4vw,44px)]">
             <Link href="/knoxville-opera" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 17, lineHeight: 1, padding: "18px 40px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-              See the case study →
+              See the case study<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
@@ -263,13 +263,13 @@ export function NarrativesRedesign() {
             {REELS.map(([t, k, id], i) => (
               <a key={t} href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 py-5 transition-opacity hover:opacity-70" style={{ borderTop: `1.5px solid ${C.peach}`, borderBottom: i === REELS.length - 1 ? `1.5px solid ${C.peach}` : undefined, color: C.cream }}>
                 <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: "clamp(20px,2.4vw,30px)", letterSpacing: "-.02em" }}>{t}</span>
-                <span style={{ ...eyebrow(C.peach), whiteSpace: "nowrap" }}>{k}</span>
+                <span style={{ ...eyebrow(C.peach), whiteSpace: "nowrap" }}>{k}<span className="ks-arrow" aria-hidden="true">&rarr;</span></span>
               </a>
             ))}
           </div>
           <div className="mt-[clamp(36px,5vw,56px)]">
             <Link href="/contact" style={{ display: "inline-block", background: C.peri, color: C.ox, fontFamily: SANS, fontSize: 19, lineHeight: 1, padding: "20px 44px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-              Build my season plan →
+              Build my season plan<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
@@ -343,7 +343,7 @@ export function NarrativesRedesign() {
           </div>
           <div className="mt-[26px] flex flex-wrap items-baseline gap-x-2.5 gap-y-1" style={{ fontFamily: SERIF, fontSize: 18 }}>
             <span style={{ fontStyle: "italic", color: SLATE }}>Want to do it yourself?</span>
-            <Link href="/toolkits" style={{ fontStyle: "italic", color: C.terra }} className="transition-opacity hover:opacity-70">Start with the toolkits →</Link>
+            <Link href="/toolkits" style={{ fontStyle: "italic", color: C.terra }} className="transition-opacity hover:opacity-70">Start with the toolkits<span className="ks-arrow" aria-hidden="true">&rarr;</span></Link>
           </div>
         </div>
       </section>
@@ -362,7 +362,7 @@ export function NarrativesRedesign() {
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 19, lineHeight: 1, padding: "20px 44px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-              Book 20 minutes &rarr;
+              Book 20 minutes<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <span style={{ fontSize: 16, color: C.ox }}>or write first, <MailLink style={{ color: C.ox, textDecoration: "underline", textUnderlineOffset: 3 }} className="transition-opacity hover:opacity-70" /></span>
           </div>

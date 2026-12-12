@@ -46,7 +46,7 @@ export function LessonsRedesign() {
             Private piano and voice lessons for kids and adults, in whatever style you love: classical, musical theater, worship, or pop.
           </p>
           <a href="#interest" style={{ display: "inline-block", background: C.peri, color: C.ox, fontFamily: SANS, fontSize: 16, lineHeight: 1, padding: "17px 40px", borderRadius: 40, marginTop: 34 }} className="transition-opacity hover:opacity-90">
-            Start lessons &rarr;
+            Start lessons<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </header>
@@ -155,7 +155,7 @@ export function LessonsRedesign() {
             Whether it&rsquo;s your kid&rsquo;s first lesson or you&rsquo;re finally taking your own, I&rsquo;d love to hear from you.
           </div>
           <a href="#interest" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 16, lineHeight: 1, padding: "17px 40px", borderRadius: 40, marginTop: 28 }} className="transition-opacity hover:opacity-90">
-            Start lessons &rarr;
+            Start lessons<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </section>

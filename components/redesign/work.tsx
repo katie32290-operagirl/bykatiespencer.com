@@ -26,10 +26,10 @@ const STAGE: [string, string, string][] = [
 ];
 
 const REP: [string, string, string, string, string, string][] = [
-  ["01 · Founder · Software", "GreenRoom", "Software for performing arts organizations.", "Fundraising, marketing, ticketing and operations in one platform, built by people who have actually run the box office. Proof that the point of view scales past a single company.", "Visit GreenRoom →", "https://greenroomcrm.com"],
-  ["02 · Founder · Story strategy", "Narratives", "Turning a season into something audiences want to step inside.", "The practice that grew out of the Knoxville work. Narratives finds the story underneath a season and shapes it into something an audience can understand, feel, and join.", "Explore Narratives →", "/narratives"],
-  ["03 · Co-founder · New York", "City Lyric Opera", "Building an organization from nothing.", "Built from the ground up, before I ever joined the board. The company earned a real public standing in New York as a place that gives young and up-and-coming artists the opportunity to try new roles and create in a safe space, and a model other companies now study.", "Watch the trailer →", yt("J9rGZCJzTtY")],
-  ["04 · Brand & systems", "MyNanny", "The same instinct, outside the arts.", "An entire brand system for a childcare company: visual identity, the client-relations scripts and onboarding, and nanny interview training. The point was a pleasant, quality experience for families and nannies through the whole hiring process, with communication that stayed clear, respectful, friendly, and positive.", "View the guides →", "/work/mynanny-interview.pdf"],
+  ["01 · Founder · Software", "GreenRoom", "Software for performing arts organizations.", "Fundraising, marketing, ticketing and operations in one platform, built by people who have actually run the box office. Proof that the point of view scales past a single company.", "Visit GreenRoom", "https://greenroomcrm.com"],
+  ["02 · Founder · Story strategy", "Narratives", "Turning a season into something audiences want to step inside.", "The practice that grew out of the Knoxville work. Narratives finds the story underneath a season and shapes it into something an audience can understand, feel, and join.", "Explore Narratives", "/narratives"],
+  ["03 · Co-founder · New York", "City Lyric Opera", "Building an organization from nothing.", "Built from the ground up, before I ever joined the board. The company earned a real public standing in New York as a place that gives young and up-and-coming artists the opportunity to try new roles and create in a safe space, and a model other companies now study.", "Watch the trailer", yt("J9rGZCJzTtY")],
+  ["04 · Brand & systems", "MyNanny", "The same instinct, outside the arts.", "An entire brand system for a childcare company: visual identity, the client-relations scripts and onboarding, and nanny interview training. The point was a pleasant, quality experience for families and nannies through the whole hiring process, with communication that stayed clear, respectful, friendly, and positive.", "View the guides", "/work/mynanny-interview.pdf"],
 ];
 
 const TRUSTED = ["Knoxville Opera", "City Lyric Opera", "Savannah VOICE Festival", "New York Opera Alliance", "Nonprofit New York", "MyNanny"];
@@ -49,7 +49,7 @@ function Rows({ title, rows }: { title: string; rows: [string, string, string][]
           style={{ borderTop: `1.5px solid ${C.ox}`, borderBottom: i === rows.length - 1 ? `1.5px solid ${C.ox}` : undefined }}
         >
           <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: "clamp(19px,2.2vw,28px)", letterSpacing: "-.02em", color: C.ox }}>{label}</span>
-          <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra, whiteSpace: "nowrap" }}>{kind} →</span>
+          <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra, whiteSpace: "nowrap" }}>{kind}<span className="ks-arrow" aria-hidden="true">&rarr;</span></span>
         </a>
       ))}
     </div>
@@ -96,7 +96,7 @@ export function WorkRedesign() {
                 Four years leading brand, marketing and audience strategy for a beloved institution. Together with the KO team, a confident rebrand and sharper storytelling doubled first-time attendance and grew revenue per show 27%, and <em>La Bohème</em> became the best-selling production in company history.
               </p>
               <Link href="/knoxville-opera" style={{ display: "inline-block", background: C.peri, color: C.ox, fontFamily: SANS, fontSize: 17, lineHeight: 1, padding: "18px 40px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-                See the case study →
+                See the case study<span className="ks-arrow" aria-hidden="true">&rarr;</span>
               </Link>
             </div>
           </div>
@@ -204,9 +204,9 @@ export function WorkRedesign() {
                 <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 18, lineHeight: 1.3, color: C.ox }}>{italic}</div>
                 <p style={{ margin: 0, fontFamily: SERIF, fontSize: 15, lineHeight: 1.6, color: C.ox }}>{body}</p>
                 {href.startsWith("/") && !href.endsWith(".pdf") ? (
-                  <Link href={href} style={{ marginTop: "auto", paddingTop: 14, fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra }} className="transition-opacity hover:opacity-70">{cta}</Link>
+                  <Link href={href} style={{ marginTop: "auto", paddingTop: 14, fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra }} className="transition-opacity hover:opacity-70">{cta}<span className="ks-arrow" aria-hidden="true">&rarr;</span></Link>
                 ) : (
-                  <a href={href} target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", paddingTop: 14, fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra }} className="transition-opacity hover:opacity-70">{cta}</a>
+                  <a href={href} target="_blank" rel="noopener noreferrer" style={{ marginTop: "auto", paddingTop: 14, fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra }} className="transition-opacity hover:opacity-70">{cta}<span className="ks-arrow" aria-hidden="true">&rarr;</span></a>
                 )}
               </div>
             ))}
@@ -246,7 +246,7 @@ export function WorkRedesign() {
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 19, lineHeight: 1, padding: "20px 44px", borderRadius: 40 }} className="transition-opacity hover:opacity-90">
-              Book 20 minutes &rarr;
+              Book 20 minutes<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <span style={{ fontSize: 16, color: C.ox }}>or write first, <MailLink style={{ color: C.ox, textDecoration: "underline", textUnderlineOffset: 3 }} className="transition-opacity hover:opacity-70" /></span>
           </div>

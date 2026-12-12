@@ -299,7 +299,7 @@ export function ToolkitsRedesign() {
               <p style={{ margin: "0 0 14px", fontFamily: SERIF, fontSize: 15, lineHeight: 1.6, color: C.ox }}>
                 The toolkits are the do-it-yourself version of the work I do with organizations through Narratives: story strategy for a season, built together.
               </p>
-              <DoorLink href="/narratives" event="toolkit_door_narratives" variant="italic">Narratives &rarr;</DoorLink>
+              <DoorLink href="/narratives" event="toolkit_door_narratives" variant="italic">Narratives<span className="ks-arrow" aria-hidden="true">&rarr;</span></DoorLink>
             </div>
             <div style={{ background: C.cream, border: `1.5px solid ${C.ox}`, padding: 24 }}>
               <div className="mb-[14px] flex items-center gap-[10px]">
@@ -311,7 +311,7 @@ export function ToolkitsRedesign() {
               <p style={{ margin: "0 0 14px", fontFamily: SERIF, fontSize: 15, lineHeight: 1.6, color: C.ox }}>
                 The workbook is the manual version of what GreenRoom does. When you have more than one person touching donors and the board wants a renewal rate, that&rsquo;s the point I built it for.
               </p>
-              <DoorLink href="https://greenroomcrm.com" event="toolkit_door_greenroom" external variant="italic">greenroomcrm.com &rarr;</DoorLink>
+              <DoorLink href="https://greenroomcrm.com" event="toolkit_door_greenroom" external variant="italic">greenroomcrm.com<span className="ks-arrow" aria-hidden="true">&rarr;</span></DoorLink>
             </div>
           </div>
         </div>

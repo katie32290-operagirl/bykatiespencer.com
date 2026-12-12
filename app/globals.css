@@ -388,6 +388,26 @@
   .link-underline:hover {
     background-size: 100% 1px;
   }
+
+  /* Detached link arrow — sits a step off the label and nudges forward when
+     its link (or a group wrapper) is hovered, instead of glued to the text. */
+  .ks-arrow {
+    display: inline-block;
+    margin-left: 0.32em;
+    transition: transform 0.25s var(--ease-editorial);
+    will-change: transform;
+  }
+  a:hover .ks-arrow,
+  button:hover .ks-arrow,
+  [role="button"]:hover .ks-arrow,
+  .group:hover .ks-arrow {
+    transform: translateX(5px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ks-arrow {
+      transition: none;
+    }
+  }
 }
 
 /* ------------------------------------------------------------------ */

@@ -730,7 +730,7 @@ export function SeasonPlanner() {
                   Start free
                 </a>
                 <DoorLink href="https://greenroomcrm.com?utm_source=bykatiespencer&utm_medium=referral&utm_campaign=season-planner" event="season_greenroom_learn" external tone="peri">
-                  See how it works →
+                  See how it works<span className="ks-arrow" aria-hidden="true">&rarr;</span>
                 </DoorLink>
               </div>
             </div>

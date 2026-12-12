@@ -56,7 +56,7 @@ export function SeeInsideLink({ productId = "ocvs9", productName = "development"
       style={{ fontFamily: SANS, fontSize: 13, letterSpacing: ".08em", textTransform: "uppercase", color: C.ox }}
       className="transition-opacity hover:opacity-60"
     >
-      See everything inside →
+      See everything inside<span className="ks-arrow" aria-hidden="true">&rarr;</span>
     </a>
   );
 }

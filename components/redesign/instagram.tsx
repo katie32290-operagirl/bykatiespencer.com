@@ -126,7 +126,7 @@ export function InstagramFeed() {
           style={{ fontFamily: SANS, fontSize: 13, letterSpacing: ".06em", color: C.peach, marginTop: "clamp(24px,3vw,36px)", display: "inline-block" }}
           className="transition-opacity hover:opacity-70"
         >
-          Follow on Instagram &rarr;
+          Follow on Instagram<span className="ks-arrow" aria-hidden="true">&rarr;</span>
         </a>
       </div>
     </div>

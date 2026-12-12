@@ -156,7 +156,7 @@ export function HomeRedesign() {
             Start a conversation
           </Link>
           <Link href="/portfolio" style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 18, color: C.cream }}>
-            explore the work &rarr;
+            explore the work<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </Link>
         </div>
       </div>
@@ -171,7 +171,7 @@ export function HomeRedesign() {
               Selected work.
             </div>
             <Link href="/portfolio" style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 18, color: C.terra }} className="transition-opacity hover:opacity-70">
-              See all work &rarr;
+              See all work<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
           <div className="mt-[clamp(32px,5vw,60px)] flex flex-col gap-[clamp(48px,7vw,96px)]">
@@ -182,7 +182,7 @@ export function HomeRedesign() {
                   <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: C.terra }}>{kicker}</div>
                   <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: "clamp(32px,4.4vw,56px)", letterSpacing: "-.03em", color: C.ox, lineHeight: 0.98, marginTop: 12 }}>{title}</div>
                   <p style={{ fontFamily: SERIF, fontSize: "clamp(17px,1.9vw,20px)", lineHeight: 1.55, color: C.ox, margin: "18px 0 0", maxWidth: 460 }}>{outcome}</p>
-                  <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 15, letterSpacing: ".02em", color: C.terra, display: "inline-block", marginTop: 20, borderBottom: `2px solid ${C.terra}`, paddingBottom: 2 }}>{label} &rarr;</span>
+                  <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 15, letterSpacing: ".02em", color: C.terra, display: "inline-block", marginTop: 20, borderBottom: `2px solid ${C.terra}`, paddingBottom: 2 }}>{label}<span className="ks-arrow" aria-hidden="true">&rarr;</span></span>
                 </>
               );
 
@@ -244,7 +244,7 @@ export function HomeRedesign() {
               </div>
             </div>
             <Link href="/writing" style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 18, color: C.terra }} className="transition-opacity hover:opacity-70">
-              All notes &rarr;
+              All notes<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
           <div className="mt-[clamp(28px,4vw,44px)] grid gap-[clamp(24px,4vw,56px)] md:grid-cols-2">
@@ -253,7 +253,7 @@ export function HomeRedesign() {
                 <div style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".16em", textTransform: "uppercase", color: C.terra }}>{note.category} &middot; {note.date}</div>
                 <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: "clamp(24px,2.8vw,32px)", lineHeight: 1.05, letterSpacing: "-.02em", color: C.ox, marginTop: 14 }}>{note.title}</div>
                 <p style={{ fontSize: 17, lineHeight: 1.6, color: C.ox, marginTop: 12, maxWidth: 480 }}>{note.lead}</p>
-                <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 15, color: C.terra, marginTop: 16 }}>Read the note &rarr;</div>
+                <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 15, color: C.terra, marginTop: 16 }}>Read the note<span className="ks-arrow" aria-hidden="true">&rarr;</span></div>
               </Link>
             ))}
           </div>
@@ -273,13 +273,13 @@ export function HomeRedesign() {
             Story strategy built with your team, or the systems to run it yourself. Two ways in, for performing arts and creative organizations.
           </p>
           <Link href="/collaborate" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 16, lineHeight: 1, padding: "17px 38px", borderRadius: 40, marginTop: 30 }} className="transition-opacity hover:opacity-90">
-            Explore how we can work together &rarr;
+            Explore how we can work together<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </Link>
           <div className="mt-[clamp(28px,4vw,40px)] flex flex-wrap items-center gap-x-4 gap-y-2">
             <span style={{ flex: 1, minWidth: 40, height: 1.5, background: C.ox, opacity: 0.4 }} />
             <span style={{ fontFamily: SERIF, fontSize: "clamp(16px,2vw,19px)", color: C.ox }}>
               Also keynotes and conversations.{" "}
-              <Link href="/contact" style={{ color: C.cream, textDecoration: "underline", textUnderlineOffset: 3 }} className="transition-opacity hover:opacity-80">Speaking &rarr;</Link>
+              <Link href="/contact" style={{ color: C.cream, textDecoration: "underline", textUnderlineOffset: 3 }} className="transition-opacity hover:opacity-80">Speaking<span className="ks-arrow" aria-hidden="true">&rarr;</span></Link>
             </span>
           </div>
         </div>
@@ -329,7 +329,7 @@ export function HomeRedesign() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <a href={BOOK_URL} target="_blank" rel="noopener noreferrer" style={{ fontFamily: SANS, fontSize: 16, color: C.cream, background: C.ox, padding: "16px 34px", borderRadius: 40, whiteSpace: "nowrap" }} className="transition-opacity hover:opacity-90">
-              Book 20 minutes &rarr;
+              Book 20 minutes<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </a>
             <span style={{ fontSize: 15, color: C.ox }}>or write first, <MailLink style={{ color: C.ox, textDecoration: "underline", textUnderlineOffset: 3 }} className="transition-opacity hover:opacity-70" /></span>
           </div>

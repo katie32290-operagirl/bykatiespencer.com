@@ -71,7 +71,7 @@ export function CollaborateRedesign() {
             </p>
             <Includes items={NARRATIVES_INCLUDES} color={C.cream} rule="rgba(240,239,236,0.35)" />
             <Link href="/narratives" style={{ display: "inline-block", background: C.ox, color: C.cream, fontFamily: SANS, fontSize: 16, lineHeight: 1, padding: "16px 34px", borderRadius: 40, marginTop: 28 }} className="transition-opacity hover:opacity-90">
-              Explore Narratives &rarr;
+              Explore Narratives<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
@@ -96,7 +96,7 @@ export function CollaborateRedesign() {
             <Includes items={TOOLKITS_INCLUDES} color={C.peachSoft} rule="rgba(240,220,210,0.25)" />
             <div style={{ fontFamily: SANS, fontSize: 13, letterSpacing: ".04em", color: C.peach, marginTop: 22 }}>From $39, or all three in the bundle.</div>
             <Link href="/toolkits" style={{ display: "inline-block", background: C.peri, color: C.ox, fontFamily: SANS, fontSize: 16, lineHeight: 1, padding: "16px 34px", borderRadius: 40, marginTop: 16 }} className="transition-opacity hover:opacity-90">
-              Browse the Toolkits &rarr;
+              Browse the Toolkits<span className="ks-arrow" aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
@@ -116,7 +116,7 @@ export function CollaborateRedesign() {
             <LiteYouTube id="EyezNkJMll0" name="The OperaWire Podcast · Episode 23" alt="Fundraising, Marketing & Creating New Audiences with Katie Spencer on the OperaWire Podcast" />
           </div>
           <a href="https://youtu.be/EyezNkJMll0" target="_blank" rel="noopener noreferrer" style={{ fontFamily: SANS, fontWeight: 700, fontSize: 15, letterSpacing: ".02em", color: C.terra, display: "inline-block", marginTop: 18, borderBottom: `2px solid ${C.terra}`, paddingBottom: 2 }} className="transition-opacity hover:opacity-70">
-            Listen to the full episode &rarr;
+            Listen to the full episode<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
       </section>

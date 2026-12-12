@@ -107,7 +107,7 @@ export function EssayRedesign({ note, next }: { note: Note; next?: Note }) {
             <div style={{ fontFamily: SANS, fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: C.peach }}>Keep reading</div>
             <Link href={`/writing/${next.slug}`} className="mt-3 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 transition-opacity hover:opacity-80">
               <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: "clamp(24px,3vw,34px)", lineHeight: 1.12, letterSpacing: "-.02em", color: C.cream, maxWidth: 760 }}>{next.title}.</span>
-              <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: C.peri, whiteSpace: "nowrap" }}>Read →</span>
+              <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".14em", textTransform: "uppercase", color: C.peri, whiteSpace: "nowrap" }}>Read<span className="ks-arrow" aria-hidden="true">&rarr;</span></span>
             </Link>
           </div>
         </div>

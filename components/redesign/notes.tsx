@@ -66,7 +66,7 @@ export function NotesRedesign() {
               <p style={{ fontSize: "clamp(17px,1.7vw,20px)", lineHeight: 1.65, margin: 0, color: C.peachSoft }}>{featured.lead}</p>
               <div className="mt-[26px] flex flex-wrap items-center gap-[18px]">
                 <Link href={`/writing/${featured.slug}`} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 19, letterSpacing: "-.02em", color: C.cream, borderBottom: `2px solid ${C.terra}`, paddingBottom: 3 }} className="transition-opacity hover:opacity-80">
-                  Read the note &rarr;
+                  Read the note<span className="ks-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
                 <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: C.peach }}>{readMins(featured.body)} min</span>
               </div>
@@ -96,7 +96,7 @@ export function NotesRedesign() {
               <div style={{ flex: 1, minHeight: 20 }} />
               <div className="mt-[22px] flex flex-wrap items-center gap-[18px]">
                 <Link href={`/writing/${note.slug}`} style={{ fontFamily: SANS, fontWeight: 700, fontSize: 18, letterSpacing: "-.02em", color: C.terra }} className="transition-opacity hover:opacity-70">
-                  Read the note &rarr;
+                  Read the note<span className="ks-arrow" aria-hidden="true">&rarr;</span>
                 </Link>
                 <span style={{ fontFamily: SANS, fontSize: 12, letterSpacing: ".18em", textTransform: "uppercase", color: C.ox }}>{readMins(note.body)} min</span>
               </div>

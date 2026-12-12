@@ -127,7 +127,7 @@ export function Cta() {
             style={{ fontFamily: SANS, fontSize: 16, color: C.cream, background: C.ox, padding: "16px 34px", borderRadius: 40, whiteSpace: "nowrap" }}
             className="transition-opacity hover:opacity-90"
           >
-            Book 20 minutes &rarr;
+            Book 20 minutes<span className="ks-arrow" aria-hidden="true">&rarr;</span>
           </a>
           <span style={{ fontSize: 15, color: C.ox }}>
             or write first, <MailLink style={{ color: C.ox, textDecoration: "underline", textUnderlineOffset: 3 }} className="transition-opacity hover:opacity-70" />
